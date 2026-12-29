@@ -116,6 +116,16 @@ namespace Basis.Integration.MetaBodyTracking
             {
                 tabDescriptor?.ForceRebuild();
             });
+
+            // Only OpenXR hands out the headset's body.
+            void Show(string mode)
+            {
+                PanelSectionToggleHelpers.SetSectionVisible(sectionToggle, group, mode == BasisConstants.OpenXRLoader);
+                tabDescriptor?.ForceRebuild();
+            }
+            Show(BasisDeviceManagement.StaticCurrentMode);
+            BasisDeviceManagement.OnBootModeChanged += Show;
+            sectionToggle.OnInstanceReleased += () => BasisDeviceManagement.OnBootModeChanged -= Show;
         }
 
         private static string DescribeStatus()
